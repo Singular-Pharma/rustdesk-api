@@ -37,7 +37,7 @@ A API Go não tem toolchain na máquina de desenvolvimento atual. Mudança em `a
 - Header `api-token`. Token em memória e `sessionStorage` por aba. Sem token válido, a API responde `code` 403 com "Please log in first." e o painel volta ao login.
 - Login: `GET /login-options` (`need_captcha`, `disable_pwd`), `POST /login`, `GET /captcha` quando o login responde `code` 110. OIDC não foi implementado no painel.
 - `GET /user/current` devolve `route_names`; `['*']` é administrador. Quem não é administrador vê "Sem permissão", nunca uma lista vazia.
-- Listas paginadas: `page` e `page_size` na query, resposta `{list, total}`. Busca e filtros remotos só onde a API aceita (dispositivos: `id`, `hostname`, `ip`, `time_ago`; auditoria: `peer_id`, `from_peer`; demais: `user_id`, `collection_id`). O resto é filtro local sobre a página inteira (`page_size` 1000).
+- Listas paginadas: `page` e `page_size` na query, resposta `{list, total}`. Busca e filtros remotos só onde a API aceita (dispositivos: `q`, que busca em ID, nome do computador, apelido, usuário e IP, e `time_ago`; auditoria: `peer_id`, `from_peer`; demais: `user_id`, `collection_id`). O resto é filtro local sobre a página inteira (`page_size` 1000).
 - Gravação com `Updates` do Gorm em dispositivos, endereços e comandos ignora valor zero: limpar um campo de texto ou desligar um booleano não persiste nesses cadastros. Tags gravam todos os campos.
 - Comandos do servidor: `GET /rustdesk/cmdList` devolve primeiro os comandos de sistema (sem `id`, não editáveis) e depois os personalizados. `POST /rustdesk/sendCmd` com `target` `21115` (ID) ou `21117` (relay).
 

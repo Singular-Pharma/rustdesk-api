@@ -77,6 +77,7 @@ func (ct *Peer) Create(c *gin.Context) {
 // @Param page query int false "页码"
 // @Param page_size query int false "页大小"
 // @Param time_ago query int false "时间"
+// @Param q query string false "ID, hostname, alias, username or IP"
 // @Param id query string false "ID"
 // @Param hostname query string false "主机名"
 // @Param uuids query string false "uuids 用逗号分隔"
@@ -116,6 +117,10 @@ func (ct *Peer) List(c *gin.Context) {
 		}
 		if query.Alias != "" {
 			tx.Where("alias like ?", "%"+query.Alias+"%")
+		}
+		if query.Q != "" {
+			term := "%" + query.Q + "%"
+			tx.Where("(id like ? or hostname like ? or alias like ? or username like ? or last_online_ip like ?)", term, term, term, term, term)
 		}
 	})
 	response.Success(c, res)

@@ -49,16 +49,14 @@ export const lastSeenWindows = {
   stale: 30 * 86_400,
 } as const
 
-function searchTarget(query: string) {
-  if (/^\d[\d\s]*$/.test(query)) return { id: query.replace(/\s/g, "") }
-  if (/^[\d.:a-f]+$/i.test(query) && /[.:]/.test(query)) return { ip: query }
-  return { hostname: query }
+function withoutIdSpacing(query: string) {
+  return /^\d[\d\s]*$/.test(query) ? query.replace(/\s/g, "") : query
 }
 
 export function deviceListParams(search: DeviceSearch) {
   const query = search.q?.trim()
   return {
-    ...(query && searchTarget(query)),
+    ...(query && { q: withoutIdSpacing(query) }),
     ...(search.seen && { time_ago: lastSeenWindows[search.seen] }),
   }
 }
