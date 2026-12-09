@@ -189,7 +189,7 @@ export function DeviceList() {
       table={table}
       search={{
         value: search.q ?? "",
-        placeholder: "Buscar por ID, nome do computador ou IP",
+        placeholder: "Buscar por ID, nome, usuário ou IP",
         onChange: (q) => filter({ q: q || undefined }),
       }}
       filters={
